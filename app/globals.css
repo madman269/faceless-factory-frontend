@@ -1,10 +1,19 @@
 @import "tailwindcss";
 
+/* --------------------
+   THEME VARIABLES
+-------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #ffffff;   /* light mode background */
+  --foreground: #171717;   /* light mode text */
 }
 
+.dark {
+  --background: #0a0a0a;   /* dark mode background */
+  --foreground: #ededed;   /* dark mode text */
+}
+
+/* Tailwind inline theme sync */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,15 +21,24 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* --------------------
+   GLOBAL BODY STYLES
+-------------------- */
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* --------------------
+  /* Settings card background + text (same in both themes) */
+.settings-card {
+  background: #f3f4f6;  /* light gray box */
+  color: #000000;       /* black text */
+}
+
+/* In dark mode, keep the same look (light box + black text) */
+.dark .settings-card {
+  background: #f3f4f6;
+  color: #000000;
 }
